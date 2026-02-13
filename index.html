@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Special</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration for Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        love: {
+                            50: '#fff0f5', // Lavender Blush
+                            100: '#ffe4e1', // Misty Rose
+                            200: '#ffb6c1', // Light Pink
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                            500: '#ff69b4', // Hot Pink
+                            600: '#db2777',
+                            800: '#c71585', // Medium Violet Red
+                            900: '#880e4f', // Dark Burgundy
+                        },
+                        night: {
+                            bg: '#0f0508',
+                            card: '#1f1016'
+                        }
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        body: ['"Lato"', 'sans-serif'],
+                        cinzel: ['"Cinzel"', 'serif'],
+                        hand: ['"Dancing Script"', 'cursive'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'heartbeat': 'beat 1s infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        beat: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom CSS for Advanced Effects */
+        :root {
+            --cursor-size: 20px;
+        }
+
+        body {
+            cursor: none; /* Hiding default cursor for custom one */
+            overflow-x: hidden;
+            transition: background-color 0.8s ease, color 0.8s ease;
+            user-select: none; /* Prevent selection during rapid tapping */
+            -webkit-user-select: none;
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--cursor-size);
+            height: var(--cursor-size);
+            border: 1px solid rgba(255, 105, 180, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            mix-blend-mode: difference;
+        }
+        #cursor.hovered {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff0f5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffb6c1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1a0b12;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #880e4f;
+        }
+
+        /* Glassmorphism Classes */
+        .glass {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+        .dark .glass {
+            background: rgba(20, 10, 15, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        /* Unlock Screen Blur */
+        .blur-overlay {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        /* Rose Drop Animation */
+        .rose {
+            position: fixed;
+            top: -50px;
+            font-size: 24px;
+            z-index: 50;
+            animation: fall linear forwards;
+            pointer-events: none;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Flying Kiss Animation */
+        .kiss-anim {
+            position: fixed;
+            font-size: 40px;
+            pointer-events: none;
+            z-index: 100;
+            animation: flyKiss 1.5s ease-out forwards;
+        }
+        @keyframes flyKiss {
+            0% { transform: scale(0.5) translateY(0); opacity: 1; }
+            100% { transform: scale(2) translateY(-200px); opacity: 0; }
+        }
+
+        /* Secret Star */
+        .secret-star {
+            position: absolute;
+            opacity: 0.3;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: gold;
+        }
+        .secret-star:hover {
+            opacity: 1;
+            transform: scale(1.5) rotate(45deg);
+            text-shadow: 0 0 10px gold;
+        }
+
+        /* Fade In on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typewriter Cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Confetti Piece */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #ffd700;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        /* --- ENVELOPE STYLES --- */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .envelope-wrapper:hover {
+            transform: translateY(-5px);
+        }
+        .envelope {
+            width: 280px;
+            height: 180px;
+            background: #fbcfe8; /* love-200 */
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 100px solid #f472b6; /* love-400 */
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out, z-index 0.2s;
+            z-index: 30;
+        }
+        .pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid #f9a8d4; /* love-300 */
+            border-right: 140px solid #f9a8d4;
+            border-bottom: 90px solid #db2777; /* love-600 */
+            border-top: 90px solid transparent;
+            z-index: 20;
+        }
+        .letter {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 90%;
+            background: #fff;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.6s ease-in-out;
+            z-index: 10;
+        }
+        
+        /* Open States */
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+        .envelope-wrapper.open .letter {
+            transform: translateX(-50%) translateY(-60px);
+            z-index: 15;
+            transition-delay: 0.4s;
+        }
+
+        /* Letter Modal Text */
+        .paper-texture {
+            background-color: #fdf6e3;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%239C92AC' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            box-shadow: 1px 1px 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-love-50 text-gray-800 dark:bg-night-bg dark:text-love-100 transition-colors duration-700 selection:bg-love-200 selection:text-love-900">
+
+    <!-- Custom Cursor -->
+    <div id="cursor" class="hidden md:block"></div>
+
+    <!-- Background Canvas for Particles -->
+    <canvas id="bgCanvas" class="fixed top-0 left-0 w-full h-full -z-10"></canvas>
+
+    <!-- UNLOCK SCREEN -->
+    <div id="unlock-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-love-100/50 dark:bg-black/80 blur-overlay transition-opacity duration-1000">
+        <div class="relative group cursor-pointer" id="unlock-btn">
+            <i class="fa-solid fa-heart text-9xl text-love-500 animate-pulse-slow filter drop-shadow-[0_0_20px_rgba(255,105,180,0.6)] group-hover:scale-110 transition-transform duration-500"></i>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <i class="fa-solid fa-lock text-white/80 text-3xl group-hover:opacity-0 transition-opacity"></i>
+            </div>
+        </div>
+        <p class="mt-8 font-serif text-2xl text-love-900 dark:text-love-200 animate-bounce tracking-widest">
+            Tap to Unlock My Heart
+        </p>
+    </div>
+
+    <!-- MAIN CONTENT (Hidden initially) -->
+    <main id="main-content" class="opacity-0 transition-opacity duration-1000 hidden">
+        
+        <!-- Navigation / Mode Toggle -->
+        <nav class="fixed top-0 w-full z-40 p-6 flex justify-between items-center glass">
+            <div class="font-script text-3xl text-love-800 dark:text-love-200">#StuDev</div>
+            <button id="theme-toggle" class="w-10 h-10 rounded-full bg-love-200 dark:bg-love-900 flex items-center justify-center transition-transform hover:rotate-12 hover:scale-110 focus:outline-none shadow-lg">
+                <i class="fa-solid fa-sun text-yellow-500 dark:hidden"></i>
+                <i class="fa-solid fa-moon text-blue-200 hidden dark:block"></i>
+            </button>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="min-h-screen flex flex-col items-center justify-center relative px-4 text-center">
+            <div class="reveal">
+                <h1 class="font-serif text-5xl md:text-7xl font-bold mb-4 text-love-900 dark:text-love-100 leading-tight">
+                    <span id="typewriter"></span><span class="typing-cursor"></span>
+                </h1>
+                <p class="font-script text-3xl md:text-5xl text-love-500 mt-4 animate-float">
+                    Happy Valentine's Day
+                </p>
+            </div>
+            
+            <div class="absolute bottom-10 animate-bounce">
+                <i class="fa-solid fa-chevron-down text-love-400 text-2xl"></i>
+            </div>
+        </section>
+
+        <!-- Live Love Counter (Updated with Years and Months) -->
+        <section class="py-20 px-4">
+            <div class="max-w-6xl mx-auto glass rounded-3xl p-8 md:p-12 text-center reveal shadow-2xl">
+                <h2 class="font-serif text-3xl text-love-800 dark:text-love-200 mb-8">We've been falling in love for</h2>
+                <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
+                    <div class="p-4 bg-white/30 dark:bg-black/30 rounded-xl backdrop-blur-sm">
+                        <span id="years" class="block text-3xl md:text-5xl font-bold text-love-600">0</span>
+                        <span class="text-xs md:text-sm uppercase tracking-widest">Years</span>
+                    </div>
+                    <div class="p-4 bg-white/30 dark:bg-black/30 rounded-xl backdrop-blur-sm">
+                        <span id="months" class="block text-3xl md:text-5xl font-bold text-love-600">0</span>
+                        <span class="text-xs md:text-sm uppercase tracking-widest">Months</span>
+                    </div>
+                    <div class="p-4 bg-white/30 dark:bg-black/30 rounded-xl backdrop-blur-sm">
+                        <span id="days" class="block text-3xl md:text-5xl font-bold text-love-600">0</span>
+                        <span class="text-xs md:text-sm uppercase tracking-widest">Days</span>
+                    </div>
+                    <div class="p-4 bg-white/30 dark:bg-black/30 rounded-xl backdrop-blur-sm">
+                        <span id="hours" class="block text-3xl md:text-5xl font-bold text-love-600">0</span>
+                        <span class="text-xs md:text-sm uppercase tracking-widest">Hours</span>
+                    </div>
+                    <div class="p-4 bg-white/30 dark:bg-black/30 rounded-xl backdrop-blur-sm">
+                        <span id="minutes" class="block text-3xl md:text-5xl font-bold text-love-600">0</span>
+                        <span class="text-xs md:text-sm uppercase tracking-widest">Minutes</span>
+                    </div>
+                    <div class="p-4 bg-white/30 dark:bg-black/30 rounded-xl backdrop-blur-sm">
+                        <span id="seconds" class="block text-3xl md:text-5xl font-bold text-love-600">0</span>
+                        <span class="text-xs md:text-sm uppercase tracking-widest">Seconds</span>
+                    </div>
+                </div>
+                <p class="mt-6 font-script text-2xl text-gray-600 dark:text-gray-300">...and forever to go.</p>
+            </div>
+        </section>
+
+        <!-- Interactive Zone (Heartbeat & Kiss Meter Game) -->
+        <section class="py-20 px-4 bg-gradient-to-b from-transparent to-love-100/30 dark:to-black/30">
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12">
+                
+                <!-- Heartbeat -->
+                <div class="glass rounded-3xl p-8 text-center reveal hover:scale-105 transition-transform duration-500 flex flex-col justify-center">
+                    <h3 class="font-serif text-2xl mb-6 dark:text-love-100">Feel My Heartbeat</h3>
+                    <button id="heartbeat-btn" class="w-32 h-32 rounded-full bg-gradient-to-br from-love-400 to-love-600 shadow-lg shadow-love-500/50 flex items-center justify-center mx-auto transition-all active:scale-95 group relative overflow-hidden">
+                        <i class="fa-solid fa-heart-pulse text-4xl text-white group-hover:animate-heartbeat"></i>
+                        <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                    </button>
+                    <p id="heartbeat-text" class="mt-6 text-lg italic opacity-0 transition-opacity duration-500 dark:text-gray-300">
+                        This beats only for you...
+                    </p>
+                </div>
+
+                <!-- Kiss Meter Game (Integrated) -->
+                <div class="glass rounded-3xl p-8 text-center reveal relative overflow-hidden flex flex-col">
+                    <h3 class="font-serif text-2xl mb-4 dark:text-love-100">Kiss Meter Challenge</h3>
+                    
+                    <!-- Game Info -->
+                    <div class="flex justify-between text-sm font-bold mb-2 dark:text-white px-2">
+                        <span>Time: <span id="meter-timer" class="text-love-600">10</span>s</span>
+                        <span>Score: <span id="meter-score" class="text-love-600">0</span></span>
+                    </div>
+
+                    <!-- Bar -->
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-6 dark:bg-gray-700 overflow-hidden">
+                        <div id="meter-bar" class="bg-gradient-to-r from-love-400 to-love-600 h-3 rounded-full transition-all duration-100" style="width: 0%"></div>
+                    </div>
+
+                    <!-- Interaction Area -->
+                    <div class="relative h-44 flex items-center justify-center">
+                        <!-- The Tap Button -->
+                        <button id="meter-heart" class="w-32 h-32 rounded-full bg-white dark:bg-love-900 border-4 border-love-300 shadow-lg flex items-center justify-center text-4xl transition-transform active:scale-90 disabled:opacity-50 disabled:cursor-not-allowed select-none" disabled style="-webkit-tap-highlight-color: transparent;">
+                            💋
+                        </button>
+
+                        <!-- Start Overlay -->
+                        <div id="meter-start" class="absolute inset-0 flex items-center justify-center bg-white/60 dark:bg-black/60 rounded-xl z-10 backdrop-blur-sm">
+                            <button id="start-game-btn" class="px-6 py-2 bg-love-600 text-white font-bold rounded-full shadow-lg hover:bg-love-700 hover:scale-105 transition transform">Start Game</button>
+                        </div>
+
+                        <!-- Result Overlay -->
+                        <div id="meter-result" class="absolute inset-0 flex flex-col items-center justify-center bg-white/95 dark:bg-black/95 rounded-xl z-20 hidden backdrop-blur-md">
+                            <h4 id="meter-rank" class="text-xl font-script text-love-600 mb-1 text-center px-2"></h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mb-3">You sent <span id="final-score" class="font-bold">0</span> kisses!</p>
+                            <button id="restart-btn" class="px-5 py-2 bg-love-500 text-white text-sm rounded-full shadow-md hover:bg-love-600 transition">Play Again</button>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">Tap rapidly when the game starts!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rose Drop Surprise -->
+        <section class="py-20 px-4 text-center reveal">
+            <h2 class="font-serif text-3xl mb-8 dark:text-white">A Little Surprise</h2>
+            <button id="rose-btn" class="px-8 py-4 bg-love-600 text-white font-serif text-xl rounded-full shadow-xl hover:bg-love-700 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                <i class="fa-solid fa-gift mr-2"></i> Click for a Surprise
+            </button>
+            <div id="rose-message" class="mt-8 font-script text-4xl text-love-800 dark:text-love-300 opacity-0 transition-opacity duration-1000"></div>
+        </section>
+
+        <!-- Relationship Quiz -->
+        <section class="py-20 px-4 mb-10">
+            <div class="max-w-3xl mx-auto glass rounded-3xl p-8 reveal">
+                <h2 class="font-serif text-3xl text-center mb-8 dark:text-love-100">Do You Know Me?</h2>
+                <div id="quiz-container" class="space-y-6">
+                    <!-- Questions injected via JS -->
+                </div>
+                <div id="quiz-feedback" class="mt-6 text-center text-xl font-bold hidden"></div>
+            </div>
+        </section>
+
+        <!-- 💌 A Letter For You Section -->
+        <section id="letter-section" class="py-24 px-4 relative mb-20">
+            <div class="max-w-4xl mx-auto text-center reveal">
+                <h2 class="font-serif text-4xl mb-12 dark:text-love-100 text-love-900">💌 A Letter For You</h2>
+                
+                <div class="flex justify-center">
+                    <div class="envelope-wrapper" id="envelope-wrapper" onclick="openEnvelope()">
+                        <div class="envelope">
+                            <div class="flap"></div>
+                            <div class="pocket"></div>
+                            <div class="letter">
+                                <!-- Tiny Lines to look like text -->
+                                <div class="w-24 h-1 bg-gray-200 mb-2 mt-4 mx-auto rounded"></div>
+                                <div class="w-32 h-1 bg-gray-200 mb-2 mx-auto rounded"></div>
+                                <div class="w-20 h-1 bg-gray-200 mx-auto rounded"></div>
+                            </div>
+                        </div>
+                        <p class="mt-8 text-love-500 font-serif italic animate-pulse">Tap to Open</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Will You Be My Valentine? 💘 Section -->
+        <section id="valentine-section" class="py-24 px-4 text-center reveal relative mb-20">
+            <div class="max-w-4xl mx-auto glass rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                
+                <h2 class="font-serif text-3xl mb-8 dark:text-love-100 text-love-900" id="v-heading">Will You Be My Valentine? 💘</h2>
+                
+                <div class="flex flex-col items-center justify-center">
+                    <!-- GIF Container -->
+                    <img id="valentine-gif" src="https://media.tenor.com/AZ12YafzVwwAAAAi/bubu-dudu-prince-bubu-dudu-princess.gif" alt="Cute Valentine Bear" class="w-48 h-48 object-contain mb-8 rounded-xl shadow-lg mix-blend-multiply dark:mix-blend-normal">
+                    
+                    <!-- Buttons -->
+                    <div id="v-btn-group" class="flex flex-wrap justify-center gap-6 transition-all duration-500">
+                        <button id="v-yes-btn" class="px-8 py-3 bg-green-500 text-white font-bold rounded-full shadow-lg hover:bg-green-600 hover:scale-110 transition-transform transform text-xl z-20">
+                            Yes 💖
+                        </button>
+                        <button id="v-no-btn" class="px-8 py-3 bg-red-400 text-white font-bold rounded-full shadow-lg hover:bg-red-500 transition-all duration-300 text-xl z-20">
+                            No 🙈
+                        </button>
+                    </div>
+
+                    <!-- Success Message (Hidden) -->
+                    <div id="v-success-msg" class="hidden mt-4">
+                        <p class="font-hand text-3xl md:text-5xl text-love-600 animate-bounce leading-relaxed">
+                            You Don’t Have Any Other Option Darling 💞
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center py-8 text-love-900/60 dark:text-love-100/60 text-sm">
+            Made with <i class="fa-solid fa-heart text-love-500 animate-pulse"></i> for my one and only.
+        </footer>
+    </main>
+
+    <!-- Hidden Easter Egg Stars -->
+    <div id="easter-eggs"></div>
+
+    <!-- Letter Overlay (Cinematic View) -->
+    <div id="letter-overlay" class="fixed inset-0 z-[60] hidden bg-black/70 flex items-center justify-center p-4 backdrop-blur-sm transition-opacity duration-500 opacity-0">
+        <div class="paper-texture p-8 md:p-12 max-w-lg w-full rounded shadow-2xl relative transform scale-90 transition-transform duration-700" id="letter-paper">
+            <button class="absolute top-4 right-4 text-2xl text-gray-500 hover:text-gray-800 transition-colors focus:outline-none" onclick="closeEnvelope()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="letter-content" class="font-hand text-2xl md:text-3xl leading-relaxed text-gray-800 tracking-wide min-h-[200px]">
+                <!-- Typewriter text goes here -->
+            </div>
+            <div class="text-right mt-8 font-hand text-xl text-gray-600 opacity-0 transition-opacity duration-1000" id="letter-signature">
+                Forever yours,<br>
+                <span class="text-love-600 font-bold">Devuuu</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Elements -->
+    <audio id="heartbeat-audio" loop>
+        <source src="dragon-studio-heartbeat-sound-372448.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // CONFIGURATION
+        const START_DATE = new Date("2023-09-03T00:00:00"); 
+        const PARTNER_NAME = "My Love"; 
+
+        /* -----------------------------------------------------------
+           STATE MANAGEMENT
+        ----------------------------------------------------------- */
+        let isNight = false;
+
+        /* -----------------------------------------------------------
+           UNLOCK SCREEN
+        ----------------------------------------------------------- */
+        const unlockScreen = document.getElementById('unlock-screen');
+        const unlockBtn = document.getElementById('unlock-btn');
+        const mainContent = document.getElementById('main-content');
+        
+        const unlock = () => {
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+            
+            unlockScreen.style.opacity = '0';
+            setTimeout(() => {
+                unlockScreen.classList.add('hidden');
+                mainContent.classList.remove('hidden');
+                setTimeout(() => {
+                    mainContent.classList.remove('opacity-0');
+                    startTypewriter();
+                }, 100);
+            }, 1000);
+        };
+
+        unlockBtn.addEventListener('click', unlock);
+        unlockBtn.addEventListener('touchstart', unlock);
+
+        /* -----------------------------------------------------------
+           TYPEWRITER EFFECT (Main Heading)
+        ----------------------------------------------------------- */
+        const typewriterElement = document.getElementById('typewriter');
+        const textToType = `To ${PARTNER_NAME}...`;
+        let charIndex = 0;
+
+        function startTypewriter() {
+            if (charIndex < textToType.length) {
+                typewriterElement.innerHTML += textToType.charAt(charIndex);
+                charIndex++;
+                setTimeout(startTypewriter, 150);
+            }
+        }
+
+        /* -----------------------------------------------------------
+           LOVE COUNTER
+        ----------------------------------------------------------- */
+        function updateCounter() {
+            const now = new Date();
+            let start = new Date(START_DATE); 
+
+            // Calculate calendar difference (precise years/months/days)
+            let years = now.getFullYear() - start.getFullYear();
+            let months = now.getMonth() - start.getMonth();
+            let days = now.getDate() - start.getDate();
+            
+            // Adjust for negative days (borrow from previous month)
+            if (days < 0) {
+                months--;
+                // Get days in the previous month
+                const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+
+            // Adjust for negative months (borrow from previous year)
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            // Time difference
+            // For Hours, Minutes, Seconds we can simply take the difference of the time components
+            // Note: This matches "Calendar Duration" style logic
+            let hours = now.getHours() - start.getHours();
+            let minutes = now.getMinutes() - start.getMinutes();
+            let seconds = now.getSeconds() - start.getSeconds();
+
+            if (seconds < 0) {
+                seconds += 60;
+                minutes--;
+            }
+            if (minutes < 0) {
+                minutes += 60;
+                hours--;
+            }
+            if (hours < 0) {
+                hours += 24;
+                // If we borrowed 24 hours, it theoretically means one less day, 
+                // but for a simple visual counter updating every second, 
+                // re-syncing completely every second is safer.
+                // However, the above logic for Y/M/D is robust enough for visual display.
+                // To be perfectly precise, we should subtract a day, but 'days' is calculated 
+                // based on calendar dates (14th vs 5th).
+                // Let's keep it simple: the days calc above is correct for date diff. 
+                // The time diff is just current time vs start time of day.
+            }
+
+            document.getElementById('years').innerText = years;
+            document.getElementById('months').innerText = months;
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('minutes').innerText = minutes;
+            document.getElementById('seconds').innerText = seconds;
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        /* -----------------------------------------------------------
+           HEARTBEAT
+        ----------------------------------------------------------- */
+        const heartbeatBtn = document.getElementById('heartbeat-btn');
+        const heartbeatAudio = document.getElementById('heartbeat-audio');
+        const heartbeatText = document.getElementById('heartbeat-text');
+        let isBeating = false;
+
+        heartbeatBtn.addEventListener('click', () => {
+            if (!isBeating) {
+                heartbeatAudio.volume = 0.5;
+                heartbeatAudio.play().catch(e => console.log("Audio interaction needed"));
+                heartbeatBtn.querySelector('i').classList.add('animate-heartbeat');
+                heartbeatText.style.opacity = '1';
+                isBeating = true;
+            } else {
+                heartbeatAudio.pause();
+                heartbeatBtn.querySelector('i').classList.remove('animate-heartbeat');
+                heartbeatText.style.opacity = '0';
+                isBeating = false;
+            }
+        });
+
+        /* -----------------------------------------------------------
+           ROSE DROP
+        ----------------------------------------------------------- */
+        const compliments = [
+            "You are beautiful", "You are smart", "You are kind", 
+            "Mor Geluu Bubluu", "My soulmate", "The love of my life", 
+            "Mor patkuuu", "My dream come true", "My everything", "Forever yours"
+        ];
+        
+        const roseBtn = document.getElementById('rose-btn');
+        const roseMessage = document.getElementById('rose-message');
+
+        roseBtn.addEventListener('click', () => {
+            let count = 0;
+            const interval = setInterval(() => {
+                createFallingRose(compliments[count % compliments.length]);
+                count++;
+                if (count >= 15) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        roseMessage.innerText = "I love you more than words can say! 🌹";
+                        roseMessage.style.opacity = '1';
+                    }, 2000);
+                }
+            }, 300);
+        });
+
+        function createFallingRose(text) {
+            const rose = document.createElement('div');
+            rose.classList.add('rose');
+            rose.innerText = '🌹';
+            rose.style.left = Math.random() * 100 + 'vw';
+            rose.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(rose);
+            setTimeout(() => rose.remove(), 5000);
+        }
+
+        /* -----------------------------------------------------------
+           RELATIONSHIP QUIZ
+        ----------------------------------------------------------- */
+        const quizContainer = document.getElementById('quiz-container');
+        const quizFeedback = document.getElementById('quiz-feedback');
+        
+        const questions = [
+            { q: "Where was our first date?", options: ["Indian Food Park", "CMR Mall VSKP", "Beach", "Ding Dong"], correct: 0 },
+            { q: "What nickname do I secretly love calling you?", options: ["Geluu", "Baby", "Patkuu", "Bubluu"], correct: 0 }, 
+            { q: "Who apologizes first after a fight?", options: ["You", "Me", "Both same time"], correct: 1 },
+            { q: "Who said 'I love you' first?", options: ["You", "Me", "Both same time"], correct: 1 },
+            { q: "What is my weakness when it comes to you?", options: ["Your Smile", "Petuuu", "Puppy Face", "All of the above"], correct: 3 },
+            { q: "Who gets jealous first, me or you? 😏", options: ["You", "Me", "Both same time"], correct: 1 },
+            { q: "What’s the first thing I notice when I see you?", options: ["Outfit", "Eyes", "Hair","Smile"], correct: 1 },
+            { q: "Who is more dramatic in fights?", options: ["You", "Me", "Both same time"], correct: 0 },
+            { q: "What would I do if you suddenly hugged me from behind?", options: ["Lift You Up", "Kiss You", "Hug You Back"], correct: 1 },
+            { q: "If I had to steal one thing from you, what would it be?", options: ["Heart", "Smile", "Time", "All of the above"], correct: 4 },
+        ];
+
+        questions.forEach((item, index) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = "mb-4";
+            qDiv.innerHTML = `<p class="font-bold mb-2 dark:text-gray-200">${index + 1}. ${item.q}</p>`;
+            
+            const btnGroup = document.createElement('div');
+            btnGroup.className = "flex gap-2 flex-wrap";
+            
+            item.options.forEach((opt, optIndex) => {
+                const btn = document.createElement('button');
+                btn.className = "px-4 py-2 rounded-full border border-love-300 hover:bg-love-100 dark:hover:bg-love-900 transition-colors text-sm dark:text-gray-300";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(btn, index, optIndex, item.correct);
+                btnGroup.appendChild(btn);
+            });
+            qDiv.appendChild(btnGroup);
+            quizContainer.appendChild(qDiv);
+        });
+
+        let correctAnswers = 0;
+        function checkAnswer(btn, qIndex, selected, correct) {
+            const parent = btn.parentElement;
+            Array.from(parent.children).forEach(b => b.disabled = true);
+
+            if (selected === correct) {
+                btn.classList.add('bg-green-200', 'border-green-500', 'text-green-800');
+                correctAnswers++;
+            } else {
+                btn.classList.add('bg-red-200', 'border-red-500', 'text-red-800');
+            }
+
+            if (qIndex === questions.length - 1) {
+                quizFeedback.classList.remove('hidden');
+                if (correctAnswers === questions.length) {
+                    quizFeedback.innerHTML = `<span class="text-love-600 text-2xl animate-pulse">You know my heart better than I do! ❤️</span>`;
+                } else {
+                    quizFeedback.innerText = `You got ${correctAnswers}/${questions.length}. I still love you!`;
+                }
+            }
+        }
+
+        /* -----------------------------------------------------------
+           KISS METER GAME (Logic)
+        ----------------------------------------------------------- */
+        const meterHeart = document.getElementById('meter-heart');
+        const meterScoreEl = document.getElementById('meter-score');
+        const meterTimerEl = document.getElementById('meter-timer');
+        const meterBar = document.getElementById('meter-bar');
+        const startGameBtn = document.getElementById('start-game-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const meterResult = document.getElementById('meter-result');
+        const meterStart = document.getElementById('meter-start');
+        const meterRank = document.getElementById('meter-rank');
+        const finalScoreEl = document.getElementById('final-score');
+
+        let meterScore = 0;
+        let gameTimer = 10;
+        let gameInterval;
+        let gameActive = false;
+
+        function startKissGame() {
+            meterScore = 0;
+            gameTimer = 10;
+            gameActive = true;
+            
+            meterScoreEl.innerText = '0';
+            meterTimerEl.innerText = '10';
+            meterBar.style.width = '0%';
+            
+            meterStart.classList.add('hidden');
+            meterResult.classList.add('hidden');
+            meterResult.classList.remove('flex');
+            meterHeart.disabled = false;
+            
+            gameInterval = setInterval(() => {
+                gameTimer--;
+                meterTimerEl.innerText = gameTimer;
+                if(gameTimer <= 0) endKissGame();
+            }, 1000);
+        }
+
+        function tapKissHeart() {
+            if(!gameActive) return;
+            
+            meterScore++;
+            meterScoreEl.innerText = meterScore;
+            
+            meterHeart.style.transform = `scale(${1 + Math.random() * 0.3})`;
+            setTimeout(() => meterHeart.style.transform = 'scale(1)', 100);
+
+            // Cap bar at 100 for visual purposes
+            const percentage = Math.min((meterScore / 100) * 100, 100);
+            meterBar.style.width = `${percentage}%`;
+            
+            createFloatingKiss();
+        }
+
+        function createFloatingKiss() {
+            const kiss = document.createElement('div');
+            kiss.innerText = '💋';
+            kiss.style.position = 'absolute';
+            kiss.style.left = '50%';
+            kiss.style.top = '50%';
+            kiss.style.fontSize = '24px';
+            kiss.style.pointerEvents = 'none';
+            kiss.style.transform = `translate(-50%, -50%) translate(${Math.random()*100 - 50}px, ${Math.random()*100 - 50}px)`;
+            kiss.style.transition = 'all 0.8s ease-out';
+            kiss.style.opacity = '1';
+            kiss.style.zIndex = '50';
+            
+            meterHeart.parentElement.appendChild(kiss);
+            
+            requestAnimationFrame(() => {
+                kiss.style.transform += ` translateY(-100px) scale(1.5)`;
+                kiss.style.opacity = '0';
+            });
+            
+            setTimeout(() => kiss.remove(), 800);
+        }
+
+        function endKissGame() {
+            clearInterval(gameInterval);
+            gameActive = false;
+            meterHeart.disabled = true;
+            
+            let rank = "Cute Crush 💕";
+            if(meterScore > 50) rank = "Hopeless Romantic 💖";
+            if(meterScore > 100) {
+                rank = "Soulmate Level 💞";
+                triggerConfetti();
+            }
+            
+            meterRank.innerText = rank;
+            finalScoreEl.innerText = meterScore;
+            meterResult.classList.remove('hidden');
+            meterResult.classList.add('flex');
+        }
+
+        function triggerConfetti() {
+            for(let i=0; i<80; i++) {
+                const conf = document.createElement('div');
+                conf.classList.add('confetti-piece');
+                conf.style.left = '50%';
+                conf.style.top = '50%';
+                conf.style.backgroundColor = ['#ff0', '#f0f', '#0ff', '#f00', '#ff69b4', '#87ceeb'][Math.floor(Math.random()*6)];
+                document.body.appendChild(conf);
+                
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 400 + 100;
+                
+                const anim = conf.animate([
+                    { transform: `translate(0,0)` },
+                    { transform: `translate(${Math.cos(angle)*velocity}px, ${Math.sin(angle)*velocity}px) rotate(720deg)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 1000,
+                    easing: 'cubic-bezier(0.25, 1, 0.5, 1)'
+                });
+                
+                anim.onfinish = () => conf.remove();
+            }
+        }
+
+        startGameBtn.addEventListener('click', startKissGame);
+        restartBtn.addEventListener('click', startKissGame);
+        meterHeart.addEventListener('click', tapKissHeart);
+        meterHeart.addEventListener('touchstart', (e) => {
+            e.preventDefault(); 
+            tapKissHeart();
+        }, {passive: false});
+
+        /* -----------------------------------------------------------
+           LETTER ENVELOPE LOGIC
+        ----------------------------------------------------------- */
+        const envelopeWrapper = document.getElementById('envelope-wrapper');
+        const letterOverlay = document.getElementById('letter-overlay');
+        const letterPaper = document.getElementById('letter-paper');
+        const letterContent = document.getElementById('letter-content');
+        const letterSignature = document.getElementById('letter-signature');
+
+        // The romantic letter content
+        const letterText = "Geluu Babyy, \nHappy Valentine’s Day,\n\n Loving you feels like finding the calm after every storm and the sunrise after every long night. You are the quiet magic in my life, the smile that softens my hardest days and the warmth that makes everything feel right. With you, love isn’t just a word… it’s a feeling I carry in every heartbeat.\n\n Thank you for being the light in my world and the warmth in my heart";
+        
+        let letterTypewriterInterval;
+
+        function openEnvelope() {
+            if(envelopeWrapper.classList.contains('open')) return;
+
+            // 1. Open Flap & Slide Letter Animation
+            envelopeWrapper.classList.add('open');
+
+            // 2. Wait for slide out, then show overlay
+            setTimeout(() => {
+                letterOverlay.classList.remove('hidden');
+                // Trigger reflow
+                void letterOverlay.offsetWidth;
+                letterOverlay.classList.remove('opacity-0');
+                
+                // Scale up paper
+                setTimeout(() => {
+                    letterPaper.classList.remove('scale-90');
+                    letterPaper.classList.add('scale-100');
+                    
+                    // Start Typing
+                    startLetterTypewriter();
+                }, 300);
+            }, 800);
+        }
+
+        function closeEnvelope() {
+            // Close Overlay
+            letterOverlay.classList.add('opacity-0');
+            letterPaper.classList.remove('scale-100');
+            letterPaper.classList.add('scale-90');
+            
+            setTimeout(() => {
+                letterOverlay.classList.add('hidden');
+                
+                // Reset Envelope Animation
+                envelopeWrapper.classList.remove('open');
+                
+                // Reset Text
+                clearInterval(letterTypewriterInterval);
+                letterContent.innerHTML = "";
+                letterSignature.classList.remove('opacity-100');
+                letterSignature.classList.add('opacity-0');
+            }, 500);
+        }
+
+        function startLetterTypewriter() {
+            let i = 0;
+            letterContent.innerHTML = "";
+            clearInterval(letterTypewriterInterval);
+
+            letterTypewriterInterval = setInterval(() => {
+                if (i < letterText.length) {
+                    const char = letterText.charAt(i);
+                    // Handle newlines
+                    if (char === '\n') {
+                        letterContent.innerHTML += '<br>';
+                    } else {
+                        letterContent.innerHTML += char;
+                    }
+                    i++;
+                } else {
+                    clearInterval(letterTypewriterInterval);
+                    // Show Signature
+                    setTimeout(() => {
+                        letterSignature.classList.remove('opacity-0');
+                        letterSignature.classList.add('opacity-100');
+                    }, 500);
+                }
+            }, 50); // Typing speed
+        }
+
+        /* -----------------------------------------------------------
+           VALENTINE QUESTION LOGIC
+        ----------------------------------------------------------- */
+        const noBtn = document.getElementById('v-no-btn');
+        const yesBtn = document.getElementById('v-yes-btn');
+        const valGif = document.getElementById('valentine-gif');
+        const valQuestion = document.getElementById('v-heading');
+        const valSuccess = document.getElementById('v-success-msg');
+        const btnGroup = document.getElementById('v-btn-group');
+
+        let noClicks = 0;
+        const noTexts = ["Are you sure?", "Think again...", "Really??", "Last chance 👀", "Okay fine..."];
+
+        if(noBtn && yesBtn) {
+            noBtn.addEventListener('click', () => {
+                noClicks++;
+                if(noClicks < 5) {
+                    noBtn.innerText = noTexts[noClicks-1];
+                    // Scale down logic
+                    const scale = 1 - (noClicks * 0.15);
+                    noBtn.style.transform = `scale(${scale})`;
+                } else {
+                     noBtn.style.transition = "all 0.5s ease";
+                     noBtn.style.opacity = "0";
+                     noBtn.style.pointerEvents = "none";
+                     // Center the Yes button more prominently
+                     yesBtn.style.transform = "scale(1.3)";
+                }
+            });
+
+            yesBtn.addEventListener('click', () => {
+                // Change UI
+                valGif.src = "https://i.pinimg.com/originals/f5/e0/a5/f5e0a5e748b2dc73bdec6ba0aca0a083.gif"; // Happy GIF
+                btnGroup.classList.add('hidden');
+                valQuestion.classList.add('hidden'); // Hide the question
+                valSuccess.classList.remove('hidden');
+                
+                // Trigger Confetti
+                if (typeof triggerConfetti === 'function') triggerConfetti();
+                
+                // Add extra floating hearts
+                if (typeof createFloatingKiss === 'function') {
+                    for(let i=0; i<30; i++){
+                        setTimeout(createFloatingKiss, i * 100);
+                    }
+                }
+            });
+        }
+
+        /* -----------------------------------------------------------
+           THEME TOGGLE
+        ----------------------------------------------------------- */
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            isNight = !isNight;
+        });
+
+        /* -----------------------------------------------------------
+           SCROLL REVEAL (Intersection Observer)
+        ----------------------------------------------------------- */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        /* -----------------------------------------------------------
+           EASTER EGGS
+        ----------------------------------------------------------- */
+        for(let i=0; i<5; i++) {
+            const star = document.createElement('div');
+            star.className = 'secret-star fa-solid fa-star';
+            star.style.top = Math.random() * 90 + 'vh';
+            star.style.left = Math.random() * 90 + 'vw';
+            star.onclick = () => alert("You found a secret: You are my star! 🌟");
+            document.getElementById('easter-eggs').appendChild(star);
+        }
+
+        document.body.addEventListener('dblclick', (e) => {
+            if(e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
+            // Prevent double click on envelope from triggering hearts covering the letter
+            if(e.target.closest('.envelope-wrapper') || e.target.closest('#letter-paper')) return;
+            
+            const heart = document.createElement('div');
+            heart.innerText = '💖';
+            heart.style.position = 'fixed';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            heart.style.fontSize = '3rem';
+            heart.style.pointerEvents = 'none';
+            heart.style.animation = 'flyKiss 1s ease-out forwards';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1000);
+        });
+
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('a, button, select, input, .envelope-wrapper').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+        });
+
+        /* -----------------------------------------------------------
+           CANVAS BACKGROUND
+        ----------------------------------------------------------- */
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 5 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = `rgba(255, 182, 193, ${Math.random() * 0.5})`; 
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.size > 0.2) this.size -= 0.01;
+                if (this.size <= 0.2 || this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 5 + 1;
+                }
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
